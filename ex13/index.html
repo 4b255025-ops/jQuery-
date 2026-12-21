@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery 應用 Q&amp;A</title>
+
+  <!-- W3.CSS 樣式庫 -->
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+  <!-- jQuery 3.7.1 函式庫 -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2f7 0%, #dce6f2 100%);
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .qa-container {
+      max-width: 820px;
+      margin: 28px auto 0 auto;
+    }
+
+    .hero-banner {
+      background: linear-gradient(120deg, #1e3c72, #2a5298);
+      color: #fff;
+      border-radius: 12px;
+      padding: 28px 24px;
+      box-shadow: 0 8px 24px rgba(30, 60, 114, 0.18);
+    }
+
+    .student-badge {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 15px;
+    }
+
+    /* 問題區樣式（可點選觸發 slideToggle） */
+    .qa-question {
+      cursor: pointer;
+      user-select: none;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 8px 8px 0 0;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .qa-question:hover {
+      filter: brightness(0.97);
+    }
+
+    .qa-question.is-open {
+      border-radius: 8px 8px 0 0;
+    }
+
+    /* 答案區預設隱藏，由 jQuery slideToggle 控制 */
+    .qa-panel {
+      display: none;
+      padding: 18px 22px 18px 34px;
+      font-size: 16px;
+      line-height: 1.75;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .qa-panel img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="qa-container w3-padding">
+    <!-- 橫幅與姓名學號 -->
+    <header class="hero-banner w3-margin-bottom">
+      <h1 class="w3-xxlarge" style="margin:0;">常見問題 Q&amp;A（jQuery 滑動互動）</h1>
+      <p class="w3-opacity" style="margin:8px 0 0 0;">點擊下方任一問題，即可展開或收合詳細說明。</p>
+      <div class="student-badge">姓名：楊家欣 ｜ 學號：4B255025</div>
+    </header>
+
+    <!-- 輔助操作列 -->
+    <div class="w3-bar w3-margin-bottom">
+      <button id="expandAll" type="button" class="w3-button w3-blue w3-round w3-margin-right">全部展開</button>
+      <button id="collapseAll" type="button" class="w3-button w3-light-grey w3-border w3-round">全部收合</button>
+    </div>
+
+    <!-- Q1：套用 w3-panel w3-pale-blue w3-leftbar w3-border-blue -->
+    <section class="w3-card w3-white w3-round w3-margin-bottom">
+      <div id="flip1" class="qa-question w3-panel w3-pale-blue w3-leftbar w3-border-blue" style="margin:0;">
+        <span id="arrow1">▸</span> Q1. 訂單付款後大約多久會出貨？
+      </div>
+      <div id="panel1" class="qa-panel w3-light-grey w3-border-top">
+        <blockquote class="w3-panel w3-leftbar w3-border-blue w3-white" style="margin:0 0 12px 0;">
+          <p>一般現貨商品於付款完成後 <strong>1～2 個工作天</strong>內安排出貨（國定假日順延）。</p>
+        </blockquote>
+        <p style="margin:0;">配送方式包含超商取貨與宅配，出貨後系統會寄送追蹤編號供查詢。</p>
+      </div>
+    </section>
+
+    <!-- Q2：套用 w3-panel w3-pale-yellow w3-leftbar w3-border-amber -->
+    <section class="w3-card w3-white w3-round w3-margin-bottom">
+      <div id="flip2" class="qa-question w3-panel w3-pale-yellow w3-leftbar w3-border-amber" style="margin:0;">
+        <span id="arrow2">▸</span> Q2. 商品收到後如果尺寸不合或有瑕疵怎麼辦？
+      </div>
+      <div id="panel2" class="qa-panel w3-pale-green w3-leftbar w3-border-green">
+        <div class="w3-panel w3-amber w3-round" style="margin:0 0 10px 0; padding:10px 14px;">
+          <strong>提醒：</strong>請於簽收後 7 天內保留完整包裝與發票聯繫客服。
+        </div>
+        <p style="margin:0;">若是瑕疵或寄錯商品，退換貨運費由本店負擔；如需更換尺寸，請先透過表單預約換貨。</p>
+      </div>
+    </section>
+
+    <!-- Q3：套用 w3-panel w3-pale-red w3-leftbar w3-border-red + 圖片示範 -->
+    <section class="w3-card w3-white w3-round w3-margin-bottom">
+      <div id="flip3" class="qa-question w3-panel w3-pale-red w3-leftbar w3-border-red" style="margin:0;">
+        <span id="arrow3">▸</span> Q3. 如何在網頁中查看自己的訂單與發票紀錄？
+      </div>
+      <div id="panel3" class="qa-panel w3-sand w3-leftbar w3-border-brown">
+        <p style="margin:0 0 8px 0;">登入會員中心後，點選「我的訂單」即可查看狀態與電子發票明細。</p>
+        <!-- 若有實際截圖可改為相對路徑，例如 images/order-guide.png -->
+        <img src="https://www.w3schools.com/w3css/img_lights.jpg" alt="訂單查詢示意圖">
+      </div>
+    </section>
+
+    <!-- 頁尾再次標示姓名學號，確保截圖與檢視皆清楚 -->
+    <footer class="w3-center w3-text-dark-grey w3-small w3-margin-top">
+      姓名：楊家欣 ｜ 學號：4B255025 ｜ 路徑：/ex13/index.html
+    </footer>
+  </div>
+
+  <script>
+    $(document).ready(function () {
+      function bindFaq(flipId, panelId, arrowId) {
+        $(flipId).click(function () {
+          $(panelId).slideToggle("slow", function () {
+            const isVisible = $(panelId).is(":visible");
+            $(arrowId).text(isVisible ? "▾" : "▸");
+          });
+        });
+      }
+
+      bindFaq("#flip1", "#panel1", "#arrow1");
+      bindFaq("#flip2", "#panel2", "#arrow2");
+      bindFaq("#flip3", "#panel3", "#arrow3");
+
+      $("#expandAll").click(function () {
+        $("#panel1, #panel2, #panel3").slideDown("slow");
+        $("#arrow1, #arrow2, #arrow3").text("▾");
+      });
+
+      $("#collapseAll").click(function () {
+        $("#panel1, #panel2, #panel3").slideUp("slow");
+        $("#arrow1, #arrow2, #arrow3").text("▸");
+      });
+    });
+  </script>
+</body>
+</html>
